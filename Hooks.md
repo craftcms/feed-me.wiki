@@ -62,9 +62,9 @@ The below example is related to the Complex template example above, where field 
 
 **Parameters**
 
-- `$field` _(FieldType)_ - A FieldType object of your field.
-- `$data` _(array)_ - The modifiable array of data mapped from your feed to your field.
-- `$handle` _(string)_ - The handle for the field, as specified in the `name` attribute in your `registerFeedMeMappingOptions` file.
+* `$field` _(FieldType)_ - A FieldType object of your field.
+* `$data` _(array)_ - The modifiable array of data mapped from your feed to your field.
+* `$handle` _(string)_ - The handle for the field, as specified in the `name` attribute in your `registerFeedMeMappingOptions` file.
 
     public function prepForFeedMeFieldType($field, &$data, $handle)
     {
