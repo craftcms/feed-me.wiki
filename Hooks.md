@@ -100,7 +100,7 @@ Should you need to modify the Entry's field data after mapping has taken place (
 **Parameters**
 
 - `$fieldData` _(array)_ - A modifiable array of content formatted and entry-ready.
-
+****
 
     public function postForFieldType(&$fieldData)
     {
