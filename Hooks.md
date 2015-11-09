@@ -101,6 +101,7 @@ Should you need to modify the Entry's field data after mapping has taken place (
 
 - `$fieldData` _(array)_ - A modifiable array of content formatted and entry-ready.
 
+
     public function postForFieldType(&$fieldData)
     {
         foreach ($fieldData as $fieldHandle => $data) {
