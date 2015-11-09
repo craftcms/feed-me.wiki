@@ -25,34 +25,37 @@ You'll have access to the following variables:
 
 **Simple**
 
-    {% set selected = '' %}
+```
+{% set selected = '' %}
 
-    {% if key in feed.fieldMapping | keys %}
-        {% set selected = (feed.fieldMapping[key] == field.handle) ? 'selected' : '' %}
-    {% endif %}
+{% if key in feed.fieldMapping | keys %}
+    {% set selected = (feed.fieldMapping[key] == field.handle) ? 'selected' : '' %}
+{% endif %}
 
-    <option {{ selected }} value="{{ field.handle }}">{{ label }}</option>
+<option {{ selected }} value="{{ field.handle }}">{{ label }}</option>
+```
 
 **Complex**
 
-    {{ _self.generateOption('Address (Street)', 'street', field, key, feed) }}
-    {{ _self.generateOption('Address (Street 2)', 'street2', field, key, feed) }}
-    {{ _self.generateOption('Address (City)', 'city', field, key, feed) }}
-    {{ _self.generateOption('Address (State/Province)', 'region', field, key, feed) }}
-    {{ _self.generateOption('Address (Postal Code)', 'postalCode', field, key, feed) }}
-    {{ _self.generateOption('Address (Country)', 'country', field, key, feed) }}
+```
+{{ _self.generateOption('Address (Street)', 'street', field, key, feed) }}
+{{ _self.generateOption('Address (Street 2)', 'street2', field, key, feed) }}
+{{ _self.generateOption('Address (City)', 'city', field, key, feed) }}
+{{ _self.generateOption('Address (State/Province)', 'region', field, key, feed) }}
+{{ _self.generateOption('Address (Postal Code)', 'postalCode', field, key, feed) }}
+{{ _self.generateOption('Address (Country)', 'country', field, key, feed) }}
 
-    {% macro generateOption(label, value, field, key, feed) %}
-        {% set selected = '' %}
-        {% set value = field.handle ~ '[' ~ value ~ ']' %}
+{% macro generateOption(label, value, field, key, feed) %}
+    {% set selected = '' %}
+    {% set value = field.handle ~ '[' ~ value ~ ']' %}
 
-        {% if key in feed.fieldMapping | keys %}
-            {% set selected = (feed.fieldMapping[key] == value) ? 'selected' : '' %}
-        {% endif %}
+    {% if key in feed.fieldMapping | keys %}
+        {% set selected = (feed.fieldMapping[key] == value) ? 'selected' : '' %}
+    {% endif %}
 
-        <option {{ selected }} value="{{ value }}">{{ label }}</option>
-    {% endmacro %}
-
+    <option {{ selected }} value="{{ value }}">{{ label }}</option>
+{% endmacro %}
+```
 
 ### prepForFeedMeFieldType
 
@@ -62,36 +65,38 @@ The below example is related to the Complex template example above, where field 
 
 **Parameters**
 
-* `$field` _(FieldType)_ - A FieldType object of your field.
-* `$data` _(array)_ - The modifiable array of data mapped from your feed to your field.
-* `$handle` _(string)_ - The handle for the field, as specified in the `name` attribute in your `registerFeedMeMappingOptions` file.
+- `$field` _(FieldType)_ - A FieldType object of your field.
+- `$data` _(array)_ - The modifiable array of data mapped from your feed to your field.
+- `$handle` _(string)_ - The handle for the field, as specified in the `name` attribute in your `registerFeedMeMappingOptions` file.
 
-    public function prepForFeedMeFieldType($field, &$data, $handle)
-    {
-        // Ensure it's your particular field field
-        if ($field->type == 'myCustomField') {
+```
+public function prepForFeedMeFieldType($field, &$data, $handle)
+{
+    // Ensure it's your particular field field
+    if ($field->type == 'myCustomField') {
 
-            // Initialize content array
-            $content = array();
+        // Initialize content array
+        $content = array();
 
-            // Separate field handle & subfield handle
-            if (preg_match('/^(.*)\[(.*)]$/', $handle, $matches)) {
-                $fieldHandle    = $matches[1];
-                $subFieldHandle = $matches[2];
+        // Separate field handle & subfield handle
+        if (preg_match('/^(.*)\[(.*)]$/', $handle, $matches)) {
+            $fieldHandle    = $matches[1];
+            $subFieldHandle = $matches[2];
 
-                // Ensure address array exists
-                if (!array_key_exists($fieldHandle, $content)) {
-                    $content[$fieldHandle] = array();
-                }
-
-                // Set value to subfield of correct address array
-                $content[$fieldHandle][$subFieldHandle] = $data[$fieldHandle];
+            // Ensure address array exists
+            if (!array_key_exists($fieldHandle, $content)) {
+                $content[$fieldHandle] = array();
             }
 
-            // Modify data
-            $data = $content;
+            // Set value to subfield of correct address array
+            $content[$fieldHandle][$subFieldHandle] = $data[$fieldHandle];
         }
+
+        // Modify data
+        $data = $content;
     }
+}
+```
 
 ### postForFeedMeFieldType
 
@@ -100,11 +105,12 @@ Should you need to modify the Entry's field data after mapping has taken place (
 **Parameters**
 
 - `$fieldData` _(array)_ - A modifiable array of content formatted and entry-ready.
-****
 
-    public function postForFieldType(&$fieldData)
-    {
-        foreach ($fieldData as $fieldHandle => $data) {
-            // Do anything with $fieldData
-        }
+```
+public function postForFieldType(&$fieldData)
+{
+    foreach ($fieldData as $fieldHandle => $data) {
+        // Do anything with $fieldData
     }
+}
+```
